@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Milestones - Aetheris Core</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-tint": "#79526f",
+                "surface-container-low": "#f3f4f5",
+                "on-error-container": "#93000a",
+                "surface-container-highest": "#e1e3e4",
+                "surface-container": "#edeeef",
+                "inverse-surface": "#2e3132",
+                "on-surface": "#191c1d",
+                "background": "#f8f9fa",
+                "inverse-on-surface": "#f0f1f2",
+                "on-primary-fixed-variant": "#5f3b56",
+                "secondary-container": "#659dfe",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#ffd7f1",
+                "on-tertiary-container": "#c0d5a0",
+                "on-tertiary-fixed-variant": "#3b4c24",
+                "on-tertiary-fixed": "#112000",
+                "on-secondary-fixed-variant": "#004491",
+                "surface-variant": "#e1e3e4",
+                "on-primary-container": "#f0bfe0",
+                "on-surface-variant": "#4e444a",
+                "on-secondary-fixed": "#001a40",
+                "surface-bright": "#f8f9fa",
+                "error-container": "#ffdad6",
+                "surface-container-high": "#e7e8e9",
+                "on-tertiary": "#ffffff",
+                "primary": "#57344f",
+                "tertiary-container": "#4b5d33",
+                "tertiary": "#34451e",
+                "inverse-primary": "#e9b8d9",
+                "on-secondary": "#ffffff",
+                "on-error": "#ffffff",
+                "on-secondary-container": "#003370",
+                "surface": "#f8f9fa",
+                "primary-fixed-dim": "#e9b8d9",
+                "surface-dim": "#d9dadb",
+                "on-primary": "#ffffff",
+                "secondary": "#115cb9",
+                "secondary-fixed": "#d7e2ff",
+                "error": "#ba1a1a",
+                "on-background": "#191c1d",
+                "on-primary-fixed": "#2f1029",
+                "outline-variant": "#d1c3ca",
+                "primary-container": "#714b67",
+                "tertiary-fixed": "#d5eab4",
+                "secondary-fixed-dim": "#acc7ff",
+                "tertiary-fixed-dim": "#b9ce9a",
+                "outline": "#80747a"
+              },
+              fontFamily: {
+                "headline": ["Manrope", "sans-serif"],
+                "body": ["Inter", "sans-serif"],
+                "label": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #f8f9fa;
+            color: #191c1d;
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 12px 32px -4px rgba(25, 28, 29, 0.06);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-80 border-r border-outline-variant/20 bg-surface flex flex-col h-screen sticky top-0 shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">corporate_fare</span>
+</div>
+<div>
+<h1 class="font-headline font-bold text-on-surface text-lg leading-tight">Odoo Partner</h1>
+<p class="text-on-surface-variant text-xs font-label uppercase tracking-widest">Enterprise Portal</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="business_center">business_center</span>
+<span class="font-body font-medium">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary-container/10 text-primary font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="flag" style="font-variation-settings: 'FILL' 1;">flag</span>
+<span class="font-body">Project Milestones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-body font-medium">Resources</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-body font-medium">Reports</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-outline-variant/10">
+<div class="flex items-center gap-3 p-2 bg-surface-container-low rounded-xl">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover" data-alt="Professional portrait of a business executive in a tailored suit, soft studio lighting, clean grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZXon93pG4uUyNlD0mwyVSpAtaqoO-vWfRzTF3wyb3LiweAwoPc2G5pcQqZ-sFbZyNsMtpPkIBF8UKUqcMYZ0U8q4ERcEjkJGeqv1_VoEk7ZCz3ZmhtAck626OBYD7F6rkclClNPPA5fVWImf5zcZiCNYbaMu4T9W_9-yUCiUXM5C7agrh1AofV_X1GwHoo2m20DAmT7tVdjbVR8jtiGmCwjKd7VyoxCyh5gnoj5YFxF-_5kv1V016HPf7M0gEdggaUlS5zSAxArA"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold truncate text-on-surface">Alex Sterling</p>
+<p class="text-xs text-on-surface-variant truncate">Program Director</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Top Bar -->
+<header class="h-20 bg-surface/80 backdrop-blur-md flex items-center justify-between px-8 border-b border-outline-variant/10 sticky top-0 z-20">
+<div class="flex items-center gap-6 flex-1 max-w-2xl">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="material-symbols-outlined text-primary" data-icon="rocket_launch">rocket_launch</span>
+<h2 class="font-headline font-extrabold text-xl tracking-tight">Aetheris Core</h2>
+</div>
+<div class="flex-1 relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface-container border-none rounded-xl pl-12 pr-4 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/60" placeholder="Search milestones, tasks, or files..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container text-on-surface-variant relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 bg-secondary rounded-full border-2 border-surface"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-px bg-outline-variant/20 mx-2"></div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-label text-on-surface-variant hidden md:block">Oct 24, 2023</span>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                        New Task
+                    </button>
+</div>
+</div>
+</header>
+<!-- Main Content Scroll Area -->
+<div class="p-8 lg:p-12 max-w-5xl mx-auto w-full relative z-10">
+<!-- Project Selector -->
+<div class="mb-12">
+<label class="text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 block">Active Context</label>
+<div class="relative w-full md:w-80">
+<select class="appearance-none w-full bg-surface-container-lowest editorial-shadow border border-outline-variant/10 rounded-xl px-4 py-4 pr-12 text-lg font-headline font-bold text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/20">
+<option>Aetheris Core Implementation</option>
+<option>Global Supply Chain Sync</option>
+<option>Customer Portal 2.0</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Page Title -->
+<div class="mb-16">
+<h3 class="font-headline text-5xl font-black text-on-surface tracking-tighter mb-4">Major Milestones</h3>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
+                    Track the strategic roadmap and critical delivery phases. Each milestone represents a core pillar of the Aetheris digital transformation.
+                </p>
+</div>
+<!-- Timeline -->
+<div class="relative">
+<!-- Vertical Line -->
+<div class="absolute left-6 top-0 bottom-0 w-1 bg-gradient-to-b from-primary/20 via-secondary/20 to-surface-container rounded-full"></div>
+<div class="space-y-16">
+<!-- Milestone Item: Completed -->
+<div class="relative pl-20 group">
+<!-- Dot -->
+<div class="absolute left-3 top-2 w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center border-4 border-surface ring-1 ring-tertiary-fixed">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-start gap-6">
+<div class="flex-1 bg-surface-container-lowest p-8 rounded-2xl editorial-shadow transition-transform hover:-translate-y-1 border border-outline-variant/5">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase tracking-wider">Completed</span>
+<span class="text-sm font-medium text-on-surface-variant">Sept 15, 2023</span>
+</div>
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-3">UAT Signed Off</h4>
+<p class="text-on-surface-variant leading-relaxed">Final user acceptance testing conducted across 12 departments. All 45 high-priority business cases validated with zero critical defects remaining.</p>
+</div>
+<div class="md:w-48 pt-4">
+<div class="flex items-center gap-2 mb-2">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full bg-surface-container border-2 border-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Corporate headshot of a woman smiling professionally, natural light, minimalist background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBabI_xYw3hzgWWqG5n9zvYw15QdR4LwtR0MkJkgTRnAvv28LGax2Ywi0BYwkMi8FONzXgVp01d-DTejYOLA4mSSFDFJhgkK97qjHTWCPhxSA0ctobU1KXg5ALEFRJ9NfdfzYhS9ExuII7cttOBMzY0kN1BP17SXXGmzI_bccM6XWbD1oNG7BbaMh4tOnBZtnT7uekREYxlm7vfYW4baRezBIrFPQywsI2YheY4eXylmJwGoInQOZ-TkCHcc9YmQcWR50asTYmjC3w"/>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container border-2 border-surface overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young professional man in a casual business environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-vgqi9qpmjEzOzC0JsuGOuixeRHsfbkkKtpu-9FM7mrkYVpTdNX5biwMbh416xg5z0gyAYxK2aZAv29ixOg333RIjGXVMBuygQ1DuQu8jPCcaz263RZ53KIoMPFfKnofbPQZyTHXltdLLQ8Ka-LK9QnqtGcEPul5jUn_9EusKVopXqvy3XkbiDDUGMHjSWjx4M112jMyD5SJnP2kBFrFMjo40Y4DEJd035J5Gf8Cc_dU8He_eo2JQrTMIdaXj4I-j1MsPQcoJ1yc"/>
+</div>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">+4 stakeholders</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone Item: In Progress -->
+<div class="relative pl-20 group">
+<!-- Dot -->
+<div class="absolute left-3 top-2 w-8 h-8 rounded-full bg-secondary flex items-center justify-center border-4 border-surface ring-1 ring-secondary animate-pulse">
+<span class="material-symbols-outlined text-[18px] text-on-secondary" data-icon="sync" style="font-variation-settings: 'FILL' 0;">sync</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-start gap-6">
+<div class="flex-1 bg-surface-container-lowest p-8 rounded-2xl editorial-shadow ring-2 ring-secondary/10 transition-transform hover:-translate-y-1">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<span class="text-sm font-medium text-on-surface-variant">Oct 24, 2023 (Expected)</span>
+</div>
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-3">Data Migration &amp; Integrity</h4>
+<p class="text-on-surface-variant leading-relaxed mb-6">Executing final transformation scripts for legacy ERP data. Validating customer master records and 5-year historical transaction logs.</p>
+<!-- Progress Indicator -->
+<div class="space-y-2">
+<div class="flex justify-between text-xs font-bold">
+<span class="text-on-surface">Overall Completion</span>
+<span class="text-secondary">78%</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-secondary-container rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone Item: Upcoming -->
+<div class="relative pl-20 group">
+<!-- Dot -->
+<div class="absolute left-3 top-2 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center border-4 border-surface ring-1 ring-outline-variant">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="event" style="font-variation-settings: 'FILL' 0;">event</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-start gap-6 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300">
+<div class="flex-1 bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Upcoming</span>
+<span class="text-sm font-medium text-on-surface-variant">Nov 12, 2023</span>
+</div>
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-3">Phase 1 Go-Live</h4>
+<p class="text-on-surface-variant leading-relaxed">Transitioning production environment to live status. Cut-over scheduled for 22:00 GMT. 24/7 hyper-care support team standing by.</p>
+</div>
+</div>
+</div>
+<!-- Milestone Item: Future -->
+<div class="relative pl-20 group">
+<!-- Dot -->
+<div class="absolute left-3 top-2 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center border-4 border-surface ring-1 ring-outline-variant">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant" data-icon="settings_suggest" style="font-variation-settings: 'FILL' 0;">settings_suggest</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-start gap-6 opacity-40">
+<div class="flex-1 bg-surface-container-lowest p-8 rounded-2xl border border-outline-variant/10">
+<div class="flex items-center justify-between mb-3">
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">Planned</span>
+<span class="text-sm font-medium text-on-surface-variant">Jan 2024</span>
+</div>
+<h4 class="font-headline text-2xl font-bold text-on-surface mb-3">Post-Launch Optimization</h4>
+<p class="text-on-surface-variant leading-relaxed">Secondary phase focusing on advanced business intelligence dashboarding and automated resource scheduling modules.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Meta -->
+<div class="mt-20 pt-8 border-t border-outline-variant/10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary/5 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Strategic Roadmap v4.2</p>
+<p class="text-xs text-on-surface-variant">Last updated by Alex Sterling • 2 hours ago</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-xl border border-outline-variant/30 text-sm font-bold text-on-surface hover:bg-surface-container transition-colors">Export Timeline</button>
+<button class="px-6 py-2.5 rounded-xl bg-primary-container text-on-primary-container text-sm font-bold hover:opacity-90 transition-opacity">Schedule Review</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

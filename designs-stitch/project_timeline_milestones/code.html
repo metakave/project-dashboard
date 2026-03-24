@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed": "#d7e2ff",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#ffd7f1",
+              "on-secondary-fixed": "#001a40",
+              "primary-container": "#714b67",
+              "tertiary": "#34451e",
+              "on-background": "#191c1d",
+              "error-container": "#ffdad6",
+              "on-surface": "#191c1d",
+              "tertiary-container": "#4b5d33",
+              "surface-container-highest": "#e1e3e4",
+              "secondary-container": "#659dfe",
+              "on-tertiary-fixed": "#112000",
+              "surface-bright": "#f8f9fa",
+              "inverse-on-surface": "#f0f1f2",
+              "surface": "#f8f9fa",
+              "surface-dim": "#d9dadb",
+              "on-error": "#ffffff",
+              "tertiary-fixed-dim": "#b9ce9a",
+              "primary": "#57344f",
+              "surface-container-low": "#f3f4f5",
+              "on-secondary-container": "#003370",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#acc7ff",
+              "tertiary-fixed": "#d5eab4",
+              "on-primary-container": "#f0bfe0",
+              "primary-fixed-dim": "#e9b8d9",
+              "outline-variant": "#d1c3ca",
+              "on-error-container": "#93000a",
+              "outline": "#80747a",
+              "on-secondary": "#ffffff",
+              "on-primary-fixed": "#2f1029",
+              "on-tertiary-container": "#c0d5a0",
+              "on-primary": "#ffffff",
+              "background": "#f8f9fa",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#3b4c24",
+              "on-surface-variant": "#4e444a",
+              "inverse-primary": "#e9b8d9",
+              "on-secondary-fixed-variant": "#004491",
+              "inverse-surface": "#2e3132",
+              "surface-container-high": "#e7e8e9",
+              "secondary": "#115cb9",
+              "on-primary-fixed-variant": "#5f3b56",
+              "surface-tint": "#79526f",
+              "surface-container": "#edeeef"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .timeline-gradient {
+        background: linear-gradient(180deg, #714B67 0%, #115CB9 100%);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 hidden lg:flex flex-col bg-slate-50 dark:bg-slate-950 p-4 gap-2 z-40">
+<div class="px-2 py-4 flex flex-col gap-1 mb-6">
+<h1 class="text-lg font-extrabold text-[#714B67] font-headline">Partner Portal</h1>
+<p class="text-xs text-slate-500 font-medium">Odoo Master Dashboard</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Project Overview
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+                Project Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-[#714B67] shadow-sm rounded-lg transition-all text-sm font-semibold translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+                Project Milestones
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Financial Health
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+                Admin Portal
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg transition-all text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Configuration
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/20 flex flex-col gap-1">
+<button class="w-full flex items-center justify-center gap-2 bg-[#714B67] text-white py-2.5 rounded-xl font-semibold text-sm mb-4 shadow-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                Create New Project
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-200/50 rounded-lg text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 flex justify-between items-center w-full px-8 py-4 bg-white/80 backdrop-blur-md shadow-sm font-['Manrope'] antialiased">
+<div class="flex items-center gap-8 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-[#714B67] transition-colors" data-icon="search">search</span>
+<input class="w-full bg-slate-100/50 border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-[#714B67]/20 focus:bg-white transition-all outline-none" placeholder="Search milestones..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100/50 text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-100/50 text-slate-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary-container overflow-hidden border-2 border-white shadow-sm ml-2">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="Professional portrait of a male executive in a grey suit against a neutral architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvqsWnh0rHKUDgwSMDuEo6H_-VVEx1Jx979Bmkz8TOS0N7GJ2jlWnUx0aDf4N_OTY-yvnWsjR_OI9wlQmdC8brYP9IpHvluJ2jQORzMwX6XkrDHevDTRJC7P5RTw8hEbpTwFZsmRdvLs7kjc58HZHXolz65eVRFEqaUh-OIqzR9mTTnjh6YhgNJobrOV3Ffu97GiHpFFss9e1cQpkhBp4_87feD_ayeC0DjY9F_6Rm19YXsZmvt9GG5B2mtfbI7Kr3QoITnfjuEeU"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<section class="p-8 max-w-6xl mx-auto w-full">
+<!-- Context Header & Selection -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight text-on-surface mb-2">Project Milestones</h2>
+<p class="text-on-surface-variant max-w-md">Track the strategic progression and delivery phases for the selected Odoo implementation.</p>
+</div>
+<div class="flex flex-col gap-2 min-w-[320px]">
+<label class="text-[10px] uppercase tracking-widest font-bold text-slate-400 ml-1">Current Active Project</label>
+<div class="relative group">
+<select class="appearance-none w-full bg-white border-2 border-[#714B67]/20 rounded-xl px-4 py-3.5 pr-10 text-sm font-bold text-[#714B67] shadow-lg shadow-[#714B67]/5 focus:ring-4 focus:ring-[#714B67]/10 focus:border-[#714B67] cursor-pointer outline-none transition-all">
+<option selected="">Aetheris Core Implementation</option>
+<option>NexGen ERP Rollout</option>
+<option>Global Supply Chain Sync</option>
+<option>Odoo v17 Migration</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#714B67]" data-icon="unfold_more">unfold_more</span>
+</div>
+</div>
+</div>
+<!-- Milestone Timeline Section -->
+<div class="relative">
+<!-- Vertical Progress Line -->
+<div class="absolute left-[23px] top-4 bottom-4 w-1 timeline-gradient rounded-full opacity-20"></div>
+<!-- Timeline Items -->
+<div class="space-y-10">
+<!-- Milestone 1: Completed -->
+<div class="relative pl-16">
+<!-- Connector Dot -->
+<div class="absolute left-0 top-1.5 h-12 w-12 flex items-center justify-center">
+<div class="h-4 w-4 rounded-full bg-tertiary shadow-[0_0_0_6px_rgba(213,234,180,0.5)] z-10"></div>
+</div>
+<!-- Content Card -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-transparent hover:border-outline-variant/20 transition-all group">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase tracking-wider">Completed</span>
+<span class="text-xs font-semibold text-slate-400 font-label">Oct 12, 2023</span>
+</div>
+<div class="flex -space-x-2">
+<img class="h-6 w-6 rounded-full border-2 border-white object-cover" data-alt="Female project manager profile portrait smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZkY2QRAdKeGlATQoqx_lSITxJw_t4mpShWmHUEkq3K13akRb3EB4LXRshOWOBCWI3fC3ztqItZ_Q2CcXRTloExg1cocEMVGokn0ZsfaUTTNXWe-lbGDJb_HPkMG8HQRFnwkJj6fq2XFv9YhDlB8OIfnYsNTbHomW-P1YPmAt5J6tv2-j7H6vixHxmg_9qvaK8QFQsa6kV1NojrbkSV58sfNuc0JWtkJgF35hJ2AwagOVcnvvycnx2Rc0V3wP9042jAZH9KrLFL6E"/>
+<img class="h-6 w-6 rounded-full border-2 border-white object-cover" data-alt="Male senior consultant professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn0j0ctAYr6bYprBvqWwUj4_bb3Yb_xSZdEomlcAM7HoZcQfA4adXYIJlhIa3Y_jQwZ-5e2wEHcDTze7XCFkUzedEGCV4gllgZnAICJR6PKYJvgfRJZ-FhXxs9b4A5wmMcVli_EBC9Az-vO_Ew0-gA6ZBmtGXBv9I-Hnp9-TBOCPuZ5SRVhSzone9SvooWMwfZt9mqLQnp01PIuLGAQTUpHP47h73VbsKfwe5WErhy0Qf2Vt3xRlVHm0VUDzc-pgLAQtIWMOjpiy0"/>
+</div>
+</div>
+<h3 class="text-xl font-bold font-headline text-on-surface mb-2 group-hover:text-[#714B67] transition-colors">Business Process Mapping</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-4">Comprehensive analysis of current workflow architectures and documentation of Odoo native alignment strategies. Signed off by all department stakeholders.</p>
+<div class="flex items-center gap-2 text-[#714B67] text-xs font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="attachment">attachment</span>
+                                BP_Mapping_Final_v2.pdf
+                            </div>
+</div>
+</div>
+<!-- Milestone 2: Completed -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-1.5 h-12 w-12 flex items-center justify-center">
+<div class="h-4 w-4 rounded-full bg-tertiary shadow-[0_0_0_6px_rgba(213,234,180,0.5)] z-10"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-transparent hover:border-outline-variant/20 transition-all group">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold uppercase tracking-wider">Completed</span>
+<span class="text-xs font-semibold text-slate-400 font-label">Dec 05, 2023</span>
+</div>
+</div>
+<h3 class="text-xl font-bold font-headline text-on-surface mb-2 group-hover:text-[#714B67] transition-colors">Phase 1: Environment Provisioning</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Staging and production instances deployed on Odoo.sh. Security protocols established and initial module configurations applied.</p>
+</div>
+</div>
+<!-- Milestone 3: In Progress -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-1.5 h-12 w-12 flex items-center justify-center">
+<div class="h-6 w-6 rounded-full bg-[#115CB9] shadow-[0_0_0_8px_rgba(17,92,185,0.15)] z-10 flex items-center justify-center">
+<div class="h-2 w-2 rounded-full bg-white animate-pulse"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl border-l-4 border-[#115CB9] shadow-md transition-all">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div class="flex items-center gap-3">
+<span class="px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-[10px] font-bold uppercase tracking-wider">In Progress</span>
+<span class="text-xs font-semibold text-[#115CB9] font-label">Est. Completion: Feb 28, 2024</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="text-xs font-bold">75%</span>
+<div class="w-24 h-2 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full w-3/4 bg-gradient-to-r from-secondary to-secondary-container"></div>
+</div>
+</div>
+</div>
+<h3 class="text-2xl font-extrabold font-headline text-[#115CB9] mb-3">Data Migration &amp; Integration</h3>
+<p class="text-base text-on-surface-variant leading-relaxed mb-6">Moving legacy data from SAP into Odoo modules. Developing custom API connectors for real-time logistics tracking and third-party warehouse management systems.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs font-medium text-on-surface">Financial Records Transferred</span>
+</div>
+<div class="flex items-center gap-3 p-3 bg-white/60 rounded-lg">
+<span class="material-symbols-outlined text-slate-300" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+<span class="text-xs font-medium text-slate-500">Inventory Stock Reconciliation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone 4: Upcoming -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-1.5 h-12 w-12 flex items-center justify-center">
+<div class="h-4 w-4 rounded-full bg-slate-300 z-10"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-transparent opacity-60">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-slate-500 text-[10px] font-bold uppercase tracking-wider">Upcoming</span>
+<span class="text-xs font-semibold text-slate-400 font-label">March 2024</span>
+</div>
+<h3 class="text-xl font-bold font-headline text-on-surface mb-2">User Acceptance Testing (UAT)</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">System-wide testing by department leads to ensure all custom workflows meet specified business requirements and performance KPIs.</p>
+</div>
+</div>
+<!-- Milestone 5: Upcoming -->
+<div class="relative pl-16">
+<div class="absolute left-0 top-1.5 h-12 w-12 flex items-center justify-center">
+<div class="h-4 w-4 rounded-full bg-slate-300 z-10"></div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border border-transparent opacity-60">
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 rounded-full bg-surface-container-highest text-slate-500 text-[10px] font-bold uppercase tracking-wider">Upcoming</span>
+<span class="text-xs font-semibold text-slate-400 font-label">April 15, 2024</span>
+</div>
+<h3 class="text-xl font-bold font-headline text-on-surface mb-2">Phase 1 Go-Live</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Official production launch of Core CRM, Sales, and Inventory modules. Post-launch support and hypercare phase commencement.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Footer Stats -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+<p class="text-[10px] uppercase font-bold text-primary tracking-widest mb-1">Time to Launch</p>
+<p class="text-3xl font-extrabold font-headline text-primary">54 Days</p>
+</div>
+<div class="bg-secondary/5 p-6 rounded-2xl border border-secondary/10">
+<p class="text-[10px] uppercase font-bold text-secondary tracking-widest mb-1">Completion Rate</p>
+<p class="text-3xl font-extrabold font-headline text-secondary">42%</p>
+</div>
+<div class="flex items-center justify-center">
+<button class="flex items-center gap-2 text-[#714B67] font-bold hover:gap-3 transition-all group">
+                        View Detailed Project Plan
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

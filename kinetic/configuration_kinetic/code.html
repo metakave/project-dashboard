@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>METAMORPHOSIS | Team Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "surface-container-highest": "#d7e4ec",
+              "on-error": "#ffffff",
+              "on-tertiary-container": "#22323a",
+              "on-tertiary-fixed": "#0d1e25",
+              "primary": "#a14100",
+              "inverse-primary": "#ffb693",
+              "outline-variant": "#dfc0b3",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#263238",
+              "primary-container": "#f1732d",
+              "surface-dim": "#cfdce4",
+              "on-secondary-fixed": "#2e1500",
+              "error": "#ba1a1a",
+              "surface-container-low": "#e9f6fd",
+              "secondary-fixed": "#ffdcc1",
+              "surface-bright": "#f4faff",
+              "secondary-fixed-dim": "#fab980",
+              "on-secondary-fixed-variant": "#683c0d",
+              "on-surface-variant": "#584238",
+              "surface": "#f4faff",
+              "error-container": "#ffdad6",
+              "background": "#f4faff",
+              "on-surface": "#111d23",
+              "on-tertiary": "#ffffff",
+              "on-background": "#111d23",
+              "inverse-on-surface": "#e6f3fb",
+              "tertiary-fixed-dim": "#b8c9d3",
+              "secondary": "#845323",
+              "tertiary-fixed": "#d4e5ef",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#561f00",
+              "tertiary": "#506169",
+              "on-secondary-container": "#78491a",
+              "surface-container": "#e3f0f8",
+              "secondary-container": "#fdbc83",
+              "primary-fixed-dim": "#ffb693",
+              "on-tertiary-fixed-variant": "#394951",
+              "surface-container-high": "#ddeaf2",
+              "on-primary-fixed-variant": "#7a2f00",
+              "surface-variant": "#d7e4ec",
+              "outline": "#8b7266",
+              "surface-tint": "#a14100",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#ffdbcc",
+              "on-primary-fixed": "#351000",
+              "tertiary-container": "#899aa3"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .asymmetric-card {
+            border-radius: 0.75rem 0.75rem 0 0.75rem;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Left Side Navigation (Desktop) -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col z-40 bg-slate-950 font-['Manrope'] tracking-widest uppercase font-bold docked left-0 h-full w-64 shadow-2xl shadow-orange-900/20 hidden md:flex">
+<div class="p-8">
+<h1 class="text-xl font-black tracking-[0.3em] uppercase text-orange-500 dark:text-orange-400">METAMORPHOSIS</h1>
+<p class="text-[10px] mt-1 text-slate-500 tracking-[0.2em]">Executive Portal</p>
+</div>
+<nav class="flex-1 px-0 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-xs">Executive Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="text-xs">Project Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="text-xs">Project Milestones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-xs">Financial Health</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="code_blocks">code_blocks</span>
+<span class="text-xs">Custom Development</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-orange-500 bg-orange-500/10 rounded-r-full border-l-4 border-orange-500 scale-98 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-xs">Admin Portal</span>
+</a>
+</nav>
+<div class="p-6 mt-auto">
+<div class="flex items-center gap-3 bg-slate-900/50 p-3 rounded-xl">
+<img class="w-10 h-10 rounded-full object-cover border border-slate-700" data-alt="close-up portrait of a confident executive in a tailored suit against a minimalist dark grey studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2UEedFlXjE0EER-jOLvgGZLTWTuCXay4ydmxiMKN9RTpznCprVlGItbOINjxdlnrk78XXeAbW9kTZhbzQopa7SMISkLioO0BUfIPlyFQPrAKAjDkC-wHCEVuIJK783oenguNlLisFdcacH2dWiMT1iAis_GWFUZwRocgmWQu-0_ALKnQ_LBb9udp76AduzzlgzZ3V6YI0k8_zeB7XjqtAmUAfu6PzEE2FvZJXRMrGdeiSyIuPW69tIPfm4zzn5uBSGF44yxPNSj0"/>
+<div>
+<p class="text-[10px] text-white font-bold tracking-normal">A. STERLING</p>
+<p class="text-[8px] text-slate-500">SYSTEM ARCHITECT</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Top Navigation -->
+<header class="flex justify-between items-center px-8 h-20 w-full sticky top-0 z-50 md:ml-64 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl no-border tonal-shift shadow-sm shadow-slate-900/5">
+<div class="flex items-center gap-4">
+<h2 class="font-['Manrope'] font-black text-2xl uppercase text-slate-950 dark:text-white tracking-tighter">Team Management</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full w-80">
+<span class="material-symbols-outlined text-slate-400 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-slate-400" placeholder="Search directory..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-slate-600 focus:ring-2 focus:ring-orange-500/20">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors text-slate-600 focus:ring-2 focus:ring-orange-500/20">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Executive Avatar profile photo of an professional male executive" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB288CZix35MrVimMVnoKRRxl0HtiKCNTVdCTxjipO8sVbo0s84hFTG1uWeJvt25VsbOBovSeKPkjfvfFvgYSH_cq5JX_wdOy-UJTwZDWL4_jNSonzlDk-gULFsaKEgJWRI9lt3RLHfN5bOhM07LsVTSHRSE0GtZ2d7_RVJjPzAutUx22I-I2Rp41aO0g4VOHKpDAxkzTMWNAQEBphDyshZldyu7LcsGtEp_KpaVWQf6O11ACb-1jrs9HAMSQZ-bdmHe3ZKX-gDOjc"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="md:ml-64 p-8 min-h-screen">
+<!-- Header Section with Transformational Axis style -->
+<div class="relative mb-12 flex justify-between items-end">
+<div class="max-w-2xl">
+<span class="inline-block py-1 px-3 bg-secondary-container text-on-secondary-container text-[10px] font-black uppercase tracking-widest rounded-full mb-4">Organizational Catalyst</span>
+<h3 class="font-headline font-black text-5xl text-on-surface tracking-tighter leading-none mb-4">
+                    The Personnel <br/><span class="text-primary italic">Matrix</span>
+</h3>
+<p class="text-tertiary text-lg max-w-md leading-relaxed">
+                    Orchestrate your human capital across functional departments. High-precision management for the next phase of metamorphosis.
+                </p>
+</div>
+<button class="flex items-center gap-2 bg-gradient-to-br from-primary to-primary-container text-white px-8 py-4 rounded-xl font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span>ONBOARD NEW PERSONNEL</span>
+</button>
+</div>
+<!-- Directory Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<!-- Category: Developers -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-primary rounded-full"></div>
+<h4 class="font-headline font-extrabold text-xl tracking-tight">Software Engineering</h4>
+<span class="text-slate-400 text-sm font-medium ml-2">12 Active</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-primary hover:bg-primary-container hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Personnel Card -->
+<div class="group flex items-center justify-between p-5 bg-surface-container-lowest asymmetric-card hover:bg-surface-container transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-5">
+<div class="relative">
+<img class="w-14 h-14 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="close-up portrait of a young male software developer with glasses in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQzTwEz0ISG2XN2pSyX2aPLYlDEQe3SO-81Q-kNKbpVQ555U7jjjBmTqnuuAQEBWUNOeMa9oYksVOg-L0hjFf2E9vKLCccJVviDWB_pi1mRxCov5NCw-GL7f-avdER1x1pV0coYtW0C7E5TSePhJuqTdxMP66ZTa0Uw22S_Kf-36GS05g0TbvQ2S3xNe3zyaFr1kfr1I0FCx7JE69WifRC4ym1489I7ak6CYRVRDjD55-guGDROSdymyAFhUVX2RsQO5Ln8arAW9k"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Julian Voss</h5>
+<p class="text-primary text-xs font-black uppercase tracking-widest">Lead Architect</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">85% Capacity</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="archive">archive</span></button>
+</div>
+</div>
+</div>
+<div class="group flex items-center justify-between p-5 bg-surface-container-lowest asymmetric-card hover:bg-surface-container transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-5">
+<div class="relative">
+<img class="w-14 h-14 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="professional woman software engineer in a minimal bright tech office environment looking confident" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUln2opW2us9cOfr3cZHpenpjevNpMi0plcCvOqKkalSEXW48BZDNuvgpWgQGtp3UZOT-eb-W4Yp8cueb08UA9JEJsRxjxZ08yun1z3Jm1XK9gwR1usOstWTgL5tG_c_jGOyabpKrwl2lt6l-m74Rp_-OhIxwkfB0PeKmxQtJ2qUjDdVkYahwIfoJE_llyFmuCEdo2mz2fE6knls3H8tWIKSbzssU8mSpWxoeMI7ZcdGSSPAgj0hcFAeFv9zBFCRvjkMD-v-f90Ac"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Elena Richter</h5>
+<p class="text-primary text-xs font-black uppercase tracking-widest">Full-Stack dev</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">100% Capacity</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="archive">archive</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Project Managers -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-secondary rounded-full"></div>
+<h4 class="font-headline font-extrabold text-xl tracking-tight">Strategic Delivery</h4>
+<span class="text-slate-400 text-sm font-medium ml-2">4 Active</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="group flex items-center justify-between p-5 bg-surface-container-lowest asymmetric-card hover:bg-surface-container transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-5">
+<div class="relative">
+<img class="w-14 h-14 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="portrait of a focused male project manager in an open office with natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbJwWSo3hd3quw9Ji1U4QNIS8uW7FHWOBJIfIk3-u-36eBSdypoF7iLcOhb1SdfE8NAI4vCoCdfODbB5xrzS3OM0fDyXB7oLc40t5EHKmsPGKVOSqkD7btnl-Fuaib6eqX5yLfg55hjGAPWlaZk-_cwQ1BeYTAkc8Hkyr3Po7EyT--zYU1lqSgFlIWRXQPyN6-vtn_u1XZTPWGPfKtlSF5SSy2NeS-ykE0pSIK42Ma794TKRAmPjKsRWfnjsxNSrNV1nyFo-hDweo"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-amber-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Marcus Thorne</h5>
+<p class="text-secondary text-xs font-black uppercase tracking-widest">Senior PM</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">3 Projects Active</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="archive">archive</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Business Analysts -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-tertiary rounded-full"></div>
+<h4 class="font-headline font-extrabold text-xl tracking-tight">Business Intelligence</h4>
+<span class="text-slate-400 text-sm font-medium ml-2">6 Active</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-tertiary hover:bg-tertiary-container hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="group flex items-center justify-between p-5 bg-surface-container-lowest asymmetric-card hover:bg-surface-container transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-5">
+<div class="relative">
+<img class="w-14 h-14 rounded-xl object-cover grayscale group-hover:grayscale-0 transition-all" data-alt="professional portrait of an analyst woman with bright lighting and corporate aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC44iwyQ8QikJPGOodfcE2Ah_F8X1HlTdYLHcUe_nLvltqWZNeGDPv7KC3P4izPjHDFf5XonhMKAoZiuht8Hnnm_adVvbvxAPaut9KUJm98wn9MGOW5OWYWURIqcZOy7x4nRhlky0BbJm8UYR5u6iGE9nm9Qv1KnSDNjL53PeCJ7h0LmFKI3v-Htu2hQANO2jw-mHbQ-IgrQ4N87J1IghefFdzJVSLWCtYOagz9bkamFf9O0lCm76vHFVXOaQKuiUzRoc6FUapke8k"/>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Sasha Bell</h5>
+<p class="text-tertiary text-xs font-black uppercase tracking-widest">Lead Analyst</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Available</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit_note">edit_note</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="archive">archive</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Category: Point of Contact -->
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-6 bg-slate-400 rounded-full"></div>
+<h4 class="font-headline font-extrabold text-xl tracking-tight">External Liaisons</h4>
+<span class="text-slate-400 text-sm font-medium ml-2">8 Active</span>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container-low text-slate-600 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="group flex items-center justify-between p-5 bg-surface-container-lowest asymmetric-card hover:bg-surface-container transition-all duration-300 shadow-sm">
+<div class="flex items-center gap-5">
+<div class="relative">
+<div class="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined text-3xl" data-icon="corporate_fare">corporate_fare</span>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-on-surface text-lg">Client: Aetheria Corp</h5>
+<p class="text-slate-500 text-xs font-black uppercase tracking-widest">Primary Stakeholder</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-2">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-slate-400"></span>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">External</span>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="contact_page">contact_page</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="archive">archive</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Overlapping Action Detail Card (Kinetic Morph style) -->
+<div class="mt-16 relative">
+<div class="bg-surface-container-high rounded-3xl p-10 overflow-hidden relative">
+<!-- Decorative background shape -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 blur-3xl -mr-20 -mt-20 rounded-full"></div>
+<div class="flex flex-col lg:flex-row items-center gap-12 relative z-10">
+<div class="flex-1">
+<h4 class="font-headline font-black text-3xl tracking-tighter mb-4 text-on-surface">Personnel Capacity <br/>Real-time Visualization</h4>
+<p class="text-on-surface-variant leading-relaxed mb-8">
+                            Our transformational engine automatically balances workloads across departments to prevent engineer burnout and optimize output delivery.
+                        </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<span class="text-primary font-black text-2xl block">82%</span>
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Avg Utilization</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-sm">
+<span class="text-primary font-black text-2xl block">4.2</span>
+<span class="text-[10px] uppercase font-bold text-slate-400 tracking-widest">Active Velocity</span>
+</div>
+</div>
+</div>
+<div class="flex-shrink-0 w-full lg:w-96 h-64 bg-slate-900 rounded-2xl shadow-2xl relative overflow-hidden flex items-center justify-center">
+<div class="text-center">
+<span class="material-symbols-outlined text-orange-500 text-6xl mb-4" data-icon="analytics">analytics</span>
+<p class="text-slate-500 font-mono text-[10px] tracking-widest">GENERATING DATA MESH...</p>
+</div>
+<!-- Mockup lines -->
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="h-full w-px bg-white absolute left-1/4"></div>
+<div class="h-full w-px bg-white absolute left-2/4"></div>
+<div class="h-full w-px bg-white absolute left-3/4"></div>
+<div class="w-full h-px bg-white absolute top-1/4"></div>
+<div class="w-full h-px bg-white absolute top-2/4"></div>
+<div class="w-full h-px bg-white absolute top-3/4"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating FAB (Contextual) -->
+<button class="absolute -top-6 right-12 w-14 h-14 bg-on-surface text-white rounded-full flex items-center justify-center shadow-2xl hover:bg-primary transition-all hover:rotate-90">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</main>
+<!-- Mobile Navigation (Bottom) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-xl flex justify-around items-center h-20 px-4 z-50 tonal-transition shadow-[0_-10px_30px_rgba(17,29,35,0.06)]">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Projects</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Admin</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="text-[8px] font-bold uppercase tracking-widest">Alerts</span>
+</a>
+</nav>
+</body></html>

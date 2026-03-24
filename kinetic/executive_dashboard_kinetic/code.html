@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Architect Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-background": "#111d23",
+              "secondary": "#845323",
+              "secondary-fixed": "#ffdcc1",
+              "inverse-on-surface": "#e6f3fb",
+              "surface-tint": "#a14100",
+              "inverse-primary": "#ffb693",
+              "inverse-surface": "#263238",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#f4faff",
+              "primary-container": "#f1732d",
+              "tertiary": "#506169",
+              "on-surface": "#111d23",
+              "surface-container-high": "#ddeaf2",
+              "on-tertiary-container": "#22323a",
+              "on-primary-fixed": "#351000",
+              "on-secondary": "#ffffff",
+              "outline": "#8b7266",
+              "on-tertiary-fixed-variant": "#394951",
+              "secondary-fixed-dim": "#fab980",
+              "tertiary-fixed": "#d4e5ef",
+              "on-primary": "#ffffff",
+              "surface-variant": "#d7e4ec",
+              "primary": "#a14100",
+              "on-secondary-fixed": "#2e1500",
+              "tertiary-fixed-dim": "#b8c9d3",
+              "on-surface-variant": "#584238",
+              "on-secondary-fixed-variant": "#683c0d",
+              "surface-container-low": "#e9f6fd",
+              "primary-fixed": "#ffdbcc",
+              "surface-dim": "#cfdce4",
+              "on-primary-fixed-variant": "#7a2f00",
+              "primary-fixed-dim": "#ffb693",
+              "on-tertiary-fixed": "#0d1e25",
+              "secondary-container": "#fdbc83",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#e3f0f8",
+              "surface": "#f4faff",
+              "tertiary-container": "#899aa3",
+              "on-secondary-container": "#78491a",
+              "background": "#f4faff",
+              "surface-container-highest": "#d7e4ec",
+              "on-primary-container": "#561f00",
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "on-error-container": "#93000a",
+              "outline-variant": "#dfc0b3"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .asymmetric-card {
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+            border-bottom-left-radius: 1.5rem;
+            border-bottom-right-radius: 0.25rem;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background min-h-screen">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-72 fixed left-0 top-0 z-40 bg-slate-900 dark:bg-slate-950 shadow-[10px_0_30px_rgba(0,0,0,0.2)] flex flex-col py-8 gap-2 font-manrope font-medium text-sm">
+<div class="px-8 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center shadow-lg shadow-orange-900/40">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="text-orange-500 font-extrabold uppercase tracking-widest text-xs">Architect Portal</h1>
+<p class="text-slate-500 text-[10px] uppercase tracking-tighter">Enterprise Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="bg-gradient-to-r from-orange-600 to-orange-400 text-white rounded-r-full py-3 px-6 shadow-lg shadow-orange-900/20 flex items-center gap-4 mx-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Executive Overview
+            </a>
+<a class="text-slate-400 hover:text-orange-300 py-3 px-6 transition-all flex items-center gap-4 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+                Project Directory
+            </a>
+<a class="text-slate-400 hover:text-orange-300 py-3 px-6 transition-all flex items-center gap-4 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+                Project Milestones
+            </a>
+<a class="text-slate-400 hover:text-orange-300 py-3 px-6 transition-all flex items-center gap-4 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+                Financial Health
+            </a>
+<a class="text-slate-400 hover:text-orange-300 py-3 px-6 transition-all flex items-center gap-4 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+                Custom Development
+            </a>
+<a class="text-slate-400 hover:text-orange-300 py-3 px-6 transition-all flex items-center gap-4 hover:translate-x-1 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+                Admin Portal
+            </a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full bg-primary-container text-white font-bold py-4 rounded-xl shadow-xl shadow-orange-900/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                Create Project
+            </button>
+<div class="pt-6 border-t border-slate-800 space-y-1">
+<a class="text-slate-400 hover:text-orange-300 py-2 flex items-center gap-4 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                    Support
+                </a>
+<a class="text-slate-400 hover:text-orange-300 py-2 flex items-center gap-4 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    Sign Out
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 left-72 z-30 bg-slate-900/80 backdrop-blur-xl h-20 px-8 flex justify-between items-center shadow-2xl shadow-black/10 font-manrope antialiased tracking-tight">
+<div class="flex items-center gap-8">
+<h2 class="text-2xl font-black tracking-tighter text-white">Executive Architect</h2>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-orange-500 font-bold border-b-2 border-orange-500 pb-1" href="#">Overview</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Reports</a>
+<a class="text-slate-400 hover:text-slate-100 transition-colors" href="#">Team</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-sm">search</span>
+</div>
+<input class="bg-white/5 border-none rounded-full py-2 pl-10 pr-4 text-sm text-white focus:ring-2 focus:ring-orange-500 w-64 transition-all" placeholder="Global search..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-400 hover:bg-white/5 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-white/5 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-orange-500/30 ml-2">
+<img alt="Executive User Profile" data-alt="close-up portrait of a professional male executive in a sleek dark suit with a modern architectural office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6qrghcTpnRgI3mk5mkDeQ-AwRe4lenc9jtE__qxH3TVh_fjO3y1AvpeH2UQwYczCOIjPgBauvgG6XE72b9DOZ44pngosb_GU81mLpyt0IdDMH95zeYBRuYUKBo0VU6cldil8Z6Ss7lvYz8qwS5290otWURN_hTu0PeLnaBAc6FhMSZ0cmAMlF1Cg84VEocbZzIAkrYt71naPvWlwO5pX2tHWnKYAZoHsg5h4aFls8owblae5kVU0tYTOKZ0bdcPKmpsn-qywLtKk"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="pt-28 px-10 pb-12">
+<!-- Hero Header Section -->
+<section class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="max-w-2xl">
+<span class="text-primary font-extrabold text-sm uppercase tracking-[0.2em] mb-2 block">System Pulse</span>
+<h1 class="text-5xl font-extrabold tracking-tight text-on-surface mb-4">Transformative <span class="text-primary italic">Momentum.</span></h1>
+<p class="text-tertiary text-lg leading-relaxed">Global project operations are currently operating at <span class="text-on-surface font-bold">94% efficiency</span>. Strategic growth targets for Q3 are tracking 12% ahead of initial projections.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest text-on-surface px-6 py-3 rounded-xl font-bold flex items-center gap-2 hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined">download</span> Export Metrics
+                    </button>
+</div>
+</section>
+<!-- Bento Grid Summary -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<!-- Large Stats Card -->
+<div class="md:col-span-2 asymmetric-card bg-gradient-to-br from-slate-900 to-slate-800 p-8 text-white relative overflow-hidden shadow-2xl">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 text-orange-400 mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-xs font-bold uppercase tracking-widest">Global Portfolio</span>
+</div>
+<h3 class="text-6xl font-black tracking-tighter mb-2">124</h3>
+<p class="text-slate-400 font-medium">Active Executive Projects</p>
+</div>
+<div class="mt-8 flex items-center gap-4">
+<div class="flex -space-x-3">
+<img alt="team member" class="w-8 h-8 rounded-full border-2 border-slate-900" data-alt="professional woman smiling in corporate headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6YXerwmhRfoSHxuMHK0BpHUi_5CJxMveEBB45X9K-vwGnzWk9Uw9RLPheZhFGwB3WviDqcYq4wGifwwSROWd9TC_T2nEQWXjQkj35DBXhz2KJQAb4puGrL4JuyIZwnu7QJMwBVnDtmzgx5_fJrFuZmg_R5rKI_QSUR-Zqnbr80lpvDy1d5NcCV5W_BxZHC28crvl1NyVltp-ILjFXJMmYChG7Oc0o9EYulh4uj-B3l3lF94nfsmfYP3MgzNdgQPz-9bht1moB5Yg"/>
+<img alt="team member" class="w-8 h-8 rounded-full border-2 border-slate-900" data-alt="professional man in tech environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl2PDYB0biHQ0myLKoGXCqAIu1Xov_EUTSp0YTS0ULza2M1HPYvBpB7PEEwxWUNrbYPOXi5dnTWREITarPTyyquoN7tWnzGfeMD722L28Epd9KqRxDDxmdT1S0Hmw3shijtorT1giM_AIUiW8yT8MF-a9s-dwhKgOt-tS1vryVBwde0d9wZ3FOI3Xr6rUmlPjhP7FkrjID05kF1Ci_nyyY2Pg1SC6Vmde_t1Zzk5ZsJh51630bTs12iAWXn_RKcMeV73Zy0cXluIY"/>
+<img alt="team member" class="w-8 h-8 rounded-full border-2 border-slate-900" data-alt="executive male headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZNGmgOrComvfx89LIBYB_ZdZVIdgoqpcM2uX4yMj98yP6fGZpV_nte9Am1Pcs52Z9nVxdL5Vz4Tc1MeJmVN046mOJiGRwlYHqqHrlAu0JO-iAM6xNw2Ngj-hbx2s611F08MfYzkElXzbLywX_tYk2bs6qzFgyazXK-mheAnr6iffnscDj1h_rdaN--Xo9_VQAX15tIwgxrdSL713yHlNEAFgue0hl_ZK0pky5lDSMo4TuvF4yieUHqnwurrZURJ_kaRpMfQgRaco"/>
+</div>
+<span class="text-xs text-slate-400">+18 Lead Architects</span>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-orange-600/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Projects by Status -->
+<div class="surface-container-low rounded-xl p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<h4 class="font-bold text-on-surface">Strategic Pillars</h4>
+<span class="text-primary material-symbols-outlined">donut_large</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm text-tertiary">In Development</span>
+<span class="text-sm font-bold text-on-surface">64</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[51%]"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm text-tertiary">Pilot Phase</span>
+<span class="text-sm font-bold text-on-surface">42</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[33%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Financial Health Card -->
+<div class="bg-secondary-container rounded-xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<h4 class="font-bold text-on-secondary-container">Revenue Velocity</h4>
+<span class="material-symbols-outlined text-on-secondary-container">trending_up</span>
+</div>
+<p class="text-3xl font-black text-on-secondary-container tracking-tighter">$4.2M</p>
+<span class="text-xs font-bold text-on-secondary-container/70 uppercase">+22% YoY</span>
+</div>
+<div class="relative z-10 mt-6 bg-white/30 backdrop-blur-md rounded-lg p-3">
+<p class="text-[10px] font-bold text-on-secondary-container uppercase mb-1">Forecast Integrity</p>
+<p class="text-xs text-on-secondary-container leading-tight">High confidence in projected Q4 pipeline conversion.</p>
+</div>
+</div>
+</section>
+<!-- Main Project List with Tonal Layering -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Critical Projects</h2>
+<p class="text-tertiary text-sm">Real-time status tracking of tier-one enterprise initiatives.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 bg-surface-container rounded-lg text-tertiary">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 bg-surface-container rounded-lg text-tertiary">
+<span class="material-symbols-outlined">sort</span>
+</button>
+</div>
+</div>
+<div class="space-y-2">
+<!-- Project Row 1 -->
+<div class="group flex flex-col md:flex-row md:items-center gap-6 p-5 rounded-xl transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4 md:w-1/3">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Metropolis Cloud Core</h4>
+<p class="text-xs text-tertiary">Infrastructure Overhaul</p>
+</div>
+</div>
+<div class="md:flex-1">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Velocity Progress</span>
+<span class="text-xs font-black text-primary">78%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[78%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 md:w-1/4">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden">
+<img alt="user" data-alt="close up professional woman face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1qR6i112Vgjnii6Edmke1iEWU06pgllaGixEbKNpk9GCj8fIIwQUJi9M4YazNYeCwgq2FklyBsItUtC3i94N9yMEZf26xp1v1DohaTDWOJxARvdm6_JtL5uvtdGzjbI7bx8BWQiOO0ghG_557mF6nFtvybOizCKi0KisuA5TXpXQZU3FBjYoSh6s15z1dKXGHs43G_TOibL-c7FuDDFwgjgmjeVVFA5l0taHxySsnbralnC8VXxovlp1iZrUwcI0ArXmsUkgNoyg"/>
+</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden">
+<img alt="user" data-alt="professional male headshot profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrHgglegHPek_TmqzgE7y6dLeZtJhPeALKYjfYcaXtyL8ciQB19ycgFlKQY928sYiMfbHEvK-R4ecZQlV0m8LSQVz7S1q4k7fIcgmXX9o-xcLW8c7mu7dD80HDuuF8PxwGID3g00ptwkkMGzGHksFwt_-Vz4yDVi1eI_qRfOjrXEOOvgKsEkyQmWbWVWA3DTBi_sQ_aECviWoGvU0fi7bwDclCpROJ1uW7Mrh5LKu4MV1NQt7LgoC5jb0Z8fMWIFRGImIq95eHe9s"/>
+</div>
+</div>
+<span class="px-3 py-1 bg-green-100 text-green-700 text-[10px] font-black uppercase rounded-full tracking-widest">On Track</span>
+</div>
+</div>
+<!-- Project Row 2 -->
+<div class="group flex flex-col md:flex-row md:items-center gap-6 p-5 rounded-xl transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4 md:w-1/3">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-secondary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Sustainable Grid Alpha</h4>
+<p class="text-xs text-tertiary">Energy Management</p>
+</div>
+</div>
+<div class="md:flex-1">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Velocity Progress</span>
+<span class="text-xs font-black text-secondary">42%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-secondary to-secondary-container w-[42%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 md:w-1/4">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden">
+<img alt="user" data-alt="confident professional woman of color" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMwATttyEFG5JGTw6_BQOoX0fRwqkGE0XbBmYPblC2q1hrBaJZopSC-kBZiOnmaDgjLOewHrH1BgVrCsrkn2ej0afNPCGoEJA5BqJwls8dDurKCQsIzGb8kJaX2CztNd6eTl3Y6gHD72Rsy8fHACj7DVNEqJZ1jxQ1UxayVd8fPPQC4f1gqd2xM5jAkx6ikI95R-xqgtAnVMGTRhAiou_W6sxiwXlEMHEaVk1JTGUx7Y1mlFc0GUPPIIoyC6yTxp01XVBOKJTJ1m8"/>
+</div>
+</div>
+<span class="px-3 py-1 bg-amber-100 text-amber-700 text-[10px] font-black uppercase rounded-full tracking-widest">Risk Alert</span>
+</div>
+</div>
+<!-- Project Row 3 -->
+<div class="group flex flex-col md:flex-row md:items-center gap-6 p-5 rounded-xl transition-all hover:bg-surface-container-low">
+<div class="flex items-center gap-4 md:w-1/3">
+<div class="w-12 h-12 bg-surface-container-high rounded-xl flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Guardian Vaults</h4>
+<p class="text-xs text-tertiary">Cybersecurity Framework</p>
+</div>
+</div>
+<div class="md:flex-1">
+<div class="flex justify-between mb-2">
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Velocity Progress</span>
+<span class="text-xs font-black text-primary">91%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[91%]"></div>
+</div>
+</div>
+<div class="flex items-center justify-between md:justify-end gap-8 md:w-1/4">
+<div class="flex -space-x-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden">
+<img alt="user" data-alt="professional male smiling portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC012LkV86pW0AzZl_jvse0lB-9sU1V0l0lHv5direTtiaUm4VSOUEBbMcn5E0HbMjh3uleoZpbKLdc_MIrhcWoG__Ni1iwdfiSKtkHVrIpxQLr2AQ0t3bKseeJZDe7yvUtdL28Gp5rbeUCYkiGVBBEUeu-9P0iRUEOi588VrAxwo3l2eVvfH1l4uAFqmLQjL_8wNv9oloysTpT4yEW7rgSH0bs3lnr5o-JyI9cmT6qY7FylUo4spit-Ti46ULctXEPcrhVB4olbic"/>
+</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden">
+<img alt="user" data-alt="professional woman headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_G1PfYGz4PpdI6T0Cauksp2XHsBvkMl6UTZ7IqiYNkrzta7Xm57H21tQ6dHfW3lCxo5Xh1YKbS5l8s-wTfvtK2o-l3GReMFgFpnEAPdEuRrgyvc1Rf2RzP8CzbG42koyUGAx-IifoHmeHFnzUraL56VnF5ZEl8_OzuazMYzTa0gPd5svbuYW5dy9CNYwx0t2R4NDlye--4XHzIKIwrJRMi_eAdsBtm7nA9Uz0JWd2t4Wz36xXLK3DxcsHpZ7OpkxZecWWSL4KEpA"/>
+</div>
+<div class="w-7 h-7 rounded-full bg-surface-container-high border-2 border-surface-container-lowest overflow-hidden">
+<img alt="user" data-alt="professional man in shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBobPWtNO9j3fUog7bee_piEWhphasZI93s7AHfa9XgfIZ1-NtyPiSkh1uZAPh2uEXI8JKSiA59JtANIF6jj68MZ_3Q2RmIzgRwVYMdxRC6ZQbp2ZUPGvCQ5YO8lJLs0qKuYer6fnKaI4he_IQGjr3rTpNXMBSU3eHftJ3uXFsw_J0heKgxSnIEl1eE9IvBIYpBL3oW88cdgX6I5Wx8RthlyuQcYtbS0fHkmtTCUhRCyaQBgKfDWipQE2ELnFX7cxEpE-ToKvImeGg"/>
+</div>
+</div>
+<span class="px-3 py-1 bg-slate-100 text-slate-700 text-[10px] font-black uppercase rounded-full tracking-widest">Final Review</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

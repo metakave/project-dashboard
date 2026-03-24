@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Custom Development | Executive Architect</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f8f9fa",
+              "inverse-on-surface": "#f0f1f2",
+              "surface-container-low": "#f3f4f5",
+              "outline-variant": "#d1c3ca",
+              "on-secondary-fixed": "#001a40",
+              "surface-container-highest": "#e1e3e4",
+              "tertiary-fixed": "#d5eab4",
+              "surface-dim": "#d9dadb",
+              "secondary-fixed": "#d7e2ff",
+              "primary": "#57344f",
+              "inverse-primary": "#e9b8d9",
+              "on-surface-variant": "#4e444a",
+              "on-primary-fixed": "#2f1029",
+              "on-surface": "#191c1d",
+              "on-primary": "#ffffff",
+              "background": "#f8f9fa",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#b9ce9a",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-fixed-variant": "#004491",
+              "on-error-container": "#93000a",
+              "primary-fixed-dim": "#e9b8d9",
+              "inverse-surface": "#2e3132",
+              "surface-tint": "#79526f",
+              "surface": "#f8f9fa",
+              "tertiary-container": "#4b5d33",
+              "surface-variant": "#e1e3e4",
+              "on-tertiary-fixed": "#112000",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#714b67",
+              "on-error": "#ffffff",
+              "tertiary": "#34451e",
+              "secondary-fixed-dim": "#acc7ff",
+              "on-secondary-container": "#003370",
+              "outline": "#80747a",
+              "on-primary-fixed-variant": "#5f3b56",
+              "secondary-container": "#659dfe",
+              "secondary": "#115cb9",
+              "on-tertiary-fixed-variant": "#3b4c24",
+              "primary-fixed": "#ffd7f1",
+              "on-tertiary-container": "#c0d5a0",
+              "surface-container": "#edeeef",
+              "error": "#ba1a1a",
+              "on-primary-container": "#f0bfe0",
+              "on-background": "#191c1d"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scale-98-on-click:active { transform: scale(0.98); }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased flex">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 p-4 gap-2 border-r-0 z-40">
+<div class="px-2 py-6 mb-4">
+<h1 class="text-lg font-black text-[#714B67] dark:text-[#a67c9b] tracking-tighter">The Curator</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Enterprise PM Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-[#714B67] hover:bg-white/50 transition-all rounded-lg font-medium text-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span> Executive Overview
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-[#714B67] hover:bg-white/50 transition-all rounded-lg font-medium text-sm" href="#">
+<span class="material-symbols-outlined">folder_shared</span> Project Directory
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-[#714B67] hover:bg-white/50 transition-all rounded-lg font-medium text-sm" href="#">
+<span class="material-symbols-outlined">event_available</span> Project Milestones
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-[#714B67] hover:bg-white/50 transition-all rounded-lg font-medium text-sm" href="#">
+<span class="material-symbols-outlined">payments</span> Financial Health
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2 text-[#714B67] bg-white dark:bg-[#714B67] dark:text-white rounded-lg shadow-sm font-bold text-sm scale-98-on-click transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">code</span> Custom Development
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:text-[#714B67] hover:bg-white/50 transition-all rounded-lg font-medium text-sm" href="#">
+<span class="material-symbols-outlined">admin_panel_settings</span> Admin Portal
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200/50">
+<button class="w-full bg-[#714B67] text-white py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 mb-4 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">add</span> New Project
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-[#714B67] text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">help_outline</span> Support
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:text-error text-sm font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span> Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-1 md:ml-64 min-h-screen bg-surface">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md flex justify-between items-center w-full px-6 py-3 shadow-sm">
+<div class="flex items-center gap-4">
+<span class="md:hidden material-symbols-outlined text-[#714B67]">menu</span>
+<h2 class="text-xl font-bold text-[#714B67] dark:text-[#a67c9b] tracking-tight font-headline">Executive Architect</h2>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center bg-surface-container-low px-3 py-1.5 rounded-full border-none">
+<span class="material-symbols-outlined text-slate-400 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-48 text-on-surface" placeholder="Search modules..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary/10">
+<img class="w-full h-full object-cover" data-alt="professional headshot of a corporate executive with a neutral expression and professional attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrRwZSzvd2dW7sGtbObcR4BzSRg_3cOWLI8_19SZmYy6qVWOtNnX1JTrTyLbkrkCY8AIvZE8j6IOl5k1JEOVQqEjXDSqWTbMbf-lBcqN0wU8tiKe9wkdE4dpgi2qKm-U-lbbmJuiEdWGhGOMJJho6D-zpODFnduQcpzvhW7jqlD_sHkqF8ma9eTQR8__s9I8FPwAUGqY4Z2IsLn8Zv7NDmjaf35TjSTm76ysFVeZFb9Zy450JGK3oYOVokFnhk1B541noUdkk1eh4"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Header & Project Selector -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+<div>
+<nav class="flex gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">
+<span>Dashboard</span>
+<span>/</span>
+<span class="text-primary-container">Custom Development</span>
+</nav>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight font-headline mb-4">Custom Development</h1>
+<div class="relative group">
+<label class="block text-[11px] font-bold text-slate-500 uppercase tracking-tighter mb-1 ml-1">Current Focus Project</label>
+<div class="flex items-center gap-3 bg-surface-container-lowest border-none px-4 py-3 rounded-xl shadow-sm cursor-pointer hover:bg-slate-50 transition-colors w-full md:w-96">
+<span class="material-symbols-outlined text-secondary">apartment</span>
+<span class="flex-1 font-semibold text-on-surface">Skyline Corporate Plaza - Phase II</span>
+<span class="material-symbols-outlined text-slate-400">expand_more</span>
+</div>
+</div>
+</div>
+<button class="bg-primary text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg hover:shadow-primary/20 transition-all hover:-translate-y-0.5 active:translate-y-0">
+<span class="material-symbols-outlined">add_box</span>
+                    Add Custom Module
+                </button>
+</div>
+<!-- Analytics Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none flex items-center gap-5 transition-transform hover:scale-[1.02]">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">widgets</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-slate-500 uppercase">Total Custom Modules</p>
+<p class="text-2xl font-black text-on-surface">24</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none flex items-center gap-5 transition-transform hover:scale-[1.02]">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed">
+<span class="material-symbols-outlined">new_releases</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-slate-500 uppercase">Newly Developed</p>
+<p class="text-2xl font-black text-on-surface">09</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border-none flex items-center gap-5 transition-transform hover:scale-[1.02]">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined">autorenew</span>
+</div>
+<div>
+<p class="text-[11px] font-bold text-slate-500 uppercase">Modules Reused</p>
+<p class="text-2xl font-black text-on-surface">15</p>
+</div>
+</div>
+</div>
+<!-- Module List Container -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="px-8 py-6 flex items-center justify-between border-b border-slate-50">
+<h3 class="font-headline font-bold text-lg">Module Inventory</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Filters</button>
+<button class="px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-colors">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-8 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Module &amp; Description</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Type &amp; Status</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Development Team</th>
+<th class="px-6 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest">Business Analyst</th>
+<th class="px-8 py-4 text-[10px] font-black uppercase text-slate-400 tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<!-- Module Item 1 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-6">
+<p class="font-bold text-on-surface mb-1">Adaptive HVAC Control Engine</p>
+<p class="text-xs text-slate-500 line-clamp-1">AI-driven climate optimization for high-occupancy areas.</p>
+</td>
+<td class="px-6 py-6">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed whitespace-nowrap">Newly Developed</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="portrait of a young software developer with glasses and a friendly smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe8wOmZZR5CVAteNYQY7Gdcmx6Y8Vwtym5_bXUtxe87fMTsC9NTBk-mBa5mlf6tgthBtobSQrHukbQuIK0hpO77OfLeooitAiKVNHKJSzxZ6Dm092fnj3WZU0EcmJRuZZ-rOFmYdRE-wDu_UIN91nh6hESr2cz_DbviqcvR5hPwnz8VVnxNaQvgUO_bfdDA23tXND8E_8dHvVaCaEsFQFexDZhpdPoRVxv1xPch8aPHnf7istYFBmd3z5W7-iTC58HAPleDkoshLo"/>
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="professional portrait of a middle-aged male engineer in a tech office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcj2150yc-NxhKNzMg1_DVKpLAEyOSZbX24d5kU8l8qnHvRmiWzLrjMmRVWtBXYEt_LVvKxUWLGwEKVaZtQ9NCUunUDsY71sfNhdaIb78OYlgXVTf95_m58jFWsR7Rl3QhpCJf4wmjs_F33AqyeXdi7VXHYG2BOF9sLcVIhbQ5Zm3ieykQlLwVFHLWa-PZlTUBhB9wwd6i0NrXeXFXECdbTZ1QeA2EINHiBXT-vzSOqGGwiJBSlHoSuFh24PRNLLJfJbcAVPNZ6d4"/>
+<button class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border-2 border-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-xs">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="professional portrait of a smiling businesswoman with long hair in a bright office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOxyCVEvXRsPs0sOh_5-d-KV2tR40PrvcCv27qyoAuhXyrCqmZQbs3_f7HBVUx7xjAX4vwVnB1TAHKRisodB5wHDivuRy2N0EKnGhDTUNs3yoFdWCEC8z7K10SaPsuyc9PMRrW45uH5cJaQzKzur_g2PtmnwA6Dnlsf3nCyl2qBFFLTr5yTfxOAaTDnsTLwGkDaevCWjGtaV7jA-KtR6XwoqMnDZiKi-chW3tFcfyV9VNyJt1Av7soMuL75kJiukNltSYj3RzElBs"/>
+<span class="text-xs font-semibold">Elena Vance</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Module Item 2 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-6">
+<p class="font-bold text-on-surface mb-1">Biometric Access Layer</p>
+<p class="text-xs text-slate-500 line-clamp-1">Multi-factor iris and palm recognition secure gate interface.</p>
+</td>
+<td class="px-6 py-6">
+<div class="flex flex-col gap-1">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed w-fit whitespace-nowrap">Used from Other Project</span>
+<span class="text-[9px] text-secondary font-medium ml-1">Source: Global HQ Renovation</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="portrait of a focused female software developer working in a dimly lit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGdTwA3ifPgz5pOM1DjkEGKJ6PrO89r383_hQF8ic08euBd5Fquk7QCV60jRqi0HQMs_Y5Yi2N_MOj6gpueUxn0Wl6zgUWDjn9PY6mGfpWpOSnu4mNz2WVGhu_cI5qrT1EJN3W8TyLMCImG6JBjG5oxPGkeRVoFuFm9Gj6Ksdcwm0ejY0gB6YDjB0b_Ee-vCdBhI2_BHQPHn6W7NNvjf2vzMCOKwg3ZE8qtxB04GWCsgT3tb3DZfMPZV9Iq3u6YPjIMD5qgDFdBNU"/>
+<button class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border-2 border-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-xs">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="professional portrait of a male business analyst in a navy suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACZz5_UHNCOLLo9iOQ0CS-0cyGHyN53mr2W02DLhq7l_Jm7njz8DBsigRAPHVd4ieIfyHzk5_2zzBgymJedmb7hbGdLHjfmQRVJ8cOCKVhACA9Rb6hAOVINNseJtt7RfVEeAjd3Ii6FxNtMsrxH0AFjxx5-PYpRqqpy8zciKhPPdG2VmD-4any79vGaYo-oPqKrJ67OwM323-rBU3w9nHp57fsqeymnu7bGROO2-vUbwc2PLqjq-xmIj_nOkuXURreuRyZGCyj6Qk"/>
+<span class="text-xs font-semibold">Marcus Sterling</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Module Item 3 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-6">
+<p class="font-bold text-on-surface mb-1">Smart Lighting Protocol 2.1</p>
+<p class="text-xs text-slate-500 line-clamp-1">Modified mesh network drivers for high-density lumen sensors.</p>
+</td>
+<td class="px-6 py-6">
+<div class="flex flex-col gap-1">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-error-container text-on-error-container w-fit whitespace-nowrap">Used with Modification</span>
+<span class="text-[9px] text-error font-medium ml-1">Delta from: Azure Waterfront</span>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="natural portrait of a creative professional woman in a bright studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcNd6KWjd-M069T4pHIX0p9KN3fJkCMKdgDjk3n1Pn1Wgv9XS8QxJ5WDTDq37RTsuTuzsMZ-7uVYbSo7I0afQfH3DNJGu4r2NN8Gutcjl5dWxkG5eY2BlBk-6abo62zYvWLr0Bz9To4ym7Z05JhyZM6Q4nt2IKluuX9LFewUgB1RzJH7w0RiHsWIYslnWnXevqsWrECXlpaxhj34SE-oRYYPQINAwONRIzgH0Pu8V_VbQsQ90ZrGv_MxfgRyACCQKn8jGQFttcx_Q"/>
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="professional portrait of a senior architect in a modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcOkfIzB5XWiasN_TZ8XzUIGsGhhCvQQeI4XdvqrWuwg3g7BlJvhN6dbMb0TcX2pxzWlyn5oSXak847A8CuyfnAJnWi_eB2B3KOEw6WBImv-fWOXI8-70GX_v_w7qmVW-PpMDTf92xx1-dE4HXr-_T3kf7mmC2OG9u2AZhiSeLnWF_qRDiv5yOvbk1O42gkZDRTeZ-iX4prXaYjj0qzjEaP-KUiFDC4y3NNN_hSzpd8phT1v3K119DVG9Z2900Rc9V3jHbAb3UYhs"/>
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="portrait of a confident software engineering manager" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD080pSFH7ZSCWccEs-5_99muu9h1zqIHvua4uttf4XfJ5y6Moh7ozV9OU1Gd-C95e9Ip9YdSmZffhpckG2ZdkkGEB7G1OOffrlvK-9ZLm60h_aaBAllcKIKVtL42KPUEENnCF9Z5Bjxn3UUuL7W9NOVKzYp229NW6tX2GDWUnuXtHUkVfgKEd7pl06Zrue10VHrIwEnwcoNXSZwtTBWBLyJHJaDAn3eQV0m8ZA03mlJmCeJDk6M66sgoA1OIhm1y__reJx5TUid2Q"/>
+<button class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border-2 border-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-xs">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="close-up of a smiling professional woman with a clean background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh6vMzM0NwQeoCnSAhAC1sF7ZYOpnV6Me4R8Zuj_AvCSILabbVgKMJYoCbwrYJfFpIQgNaW5YsnjmKFKFDUbxUR9-Zs5dz2UlqlTT0c_FQT7TsvxNEYObqX8tKM5PlD4geJjsIiV2i-ge-x9bN5jDDSYpXESH1hNsDdHx-fN6ic5k8Z3w9ze059Lc3xeo9KC8YTAOPFYoPSRVS7Al9p7qv1hNk3c1p3eCA9kHOxxrxkrg9OCJA3wTKAn4bpyjLHBXDIbGX8XILwIU"/>
+<span class="text-xs font-semibold">Elena Vance</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Module Item 4 -->
+<tr class="group hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-6">
+<p class="font-bold text-on-surface mb-1">Dynamic Elevator Dispatcher</p>
+<p class="text-xs text-slate-500 line-clamp-1">Predictive routing based on calendar integrations and hall weight.</p>
+</td>
+<td class="px-6 py-6">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed whitespace-nowrap">Newly Developed</span>
+</td>
+<td class="px-6 py-6">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="portrait of a male designer with a casual look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1p8VhDUp4pgM4xyv_GtB1_Fh2uMh7Qg5Iik6J4RXVZptCy9rEtz7R4fcymsOIeklRvZbDIWkl4RLCoFsxG1Oje29qY-fr6CPgAJSmHgepEdXkMjc9H9UAU9_np4HHbfkZQvo95Sv3dcxfsmZtGxCzDY2ORPlv69pWb2lX7JVDkLms-k6Qj2Og0HKaXW1uCtJvp7P_3amGslJ-f-R-OkuuyCBfmPtGER11EHaPO-0-I9P6rizRiHAOnPFZuXUORJPNS43aUyxQO44"/>
+<button class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center border-2 border-white hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-xs">add</span>
+</button>
+</div>
+</td>
+<td class="px-6 py-6">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="professional male profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqSGTS9ITX6cRFo3YvpZiQ1q2VFyePpISEJeXNUFU3wU3msn9UPUVoui2AqLOKZab7eD0ayO1gOqGcxx2fr-ahgOdZwZb7opPAwxy6PthYdIyYmip6Qb-T4vhjFGgnBlVj2jwf-eLNqaQk7NNXt2hdaEEHzFyXxGVjR9-kg5MRt_nEd4Yfnma7v9uIELmUMxdZOLHt7N4Sg2zihtFdEsMjaYFOinXkh1xv--TC30h5WWKrl20OFq4293Dalavy794p6OPCKd9Y-Os"/>
+<span class="text-xs font-semibold">Marcus Sterling</span>
+</div>
+</td>
+<td class="px-8 py-6 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-surface-container-low/30 flex justify-between items-center text-[11px] font-bold text-slate-500 uppercase">
+<span>Showing 4 of 24 modules</span>
+<div class="flex gap-4 items-center">
+<button class="p-1 hover:text-primary transition-colors disabled:opacity-30" disabled=""><span class="material-symbols-outlined">chevron_left</span></button>
+<span class="text-on-surface">Page 1 of 6</span>
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- FAB for Mobile View (Hidden on larger screens as per shell logic) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+</main>
+</body></html>

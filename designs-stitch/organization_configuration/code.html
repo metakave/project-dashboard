@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuration &amp; Master Directory - Executive Architect</title>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#4b5d33",
+                        "on-surface-variant": "#4e444a",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#80747a",
+                        "on-background": "#191c1d",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#714b67",
+                        "on-tertiary-fixed-variant": "#3b4c24",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#004491",
+                        "tertiary": "#34451e",
+                        "outline-variant": "#d1c3ca",
+                        "on-tertiary-fixed": "#112000",
+                        "on-error-container": "#93000a",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "inverse-primary": "#e9b8d9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-low": "#f3f4f5",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed": "#d7e2ff",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#e9b8d9",
+                        "surface-tint": "#79526f",
+                        "surface-container-high": "#e7e8e9",
+                        "background": "#f8f9fa",
+                        "tertiary-fixed-dim": "#b9ce9a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "primary": "#57344f",
+                        "on-secondary-fixed": "#001a40",
+                        "on-secondary-container": "#003370",
+                        "secondary": "#115cb9",
+                        "on-tertiary-container": "#c0d5a0",
+                        "on-primary-fixed": "#2f1029",
+                        "primary-fixed": "#ffd7f1",
+                        "on-primary-fixed-variant": "#5f3b56",
+                        "secondary-container": "#659dfe",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#d5eab4",
+                        "on-primary-container": "#f0bfe0",
+                        "secondary-fixed-dim": "#acc7ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden">
+<!-- SideNavBar (Fixed Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 gap-2 z-40 border-r border-slate-200/50">
+<div class="mb-8 px-2 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-white shadow-md">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+</div>
+<div>
+<h2 class="text-lg font-extrabold text-[#714B67] dark:text-[#a37c99] leading-tight">Enterprise Portal</h2>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Management Suite</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Project Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span>Project Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span>Project Milestones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Financial Health</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Admin Portal</span>
+</a>
+<!-- Active State: Configuration -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-[#714B67] dark:text-[#a37c99] rounded-lg shadow-sm font-bold font-manrope text-sm transition-all scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span>Configuration</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-slate-200/50 pt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:text-[#714B67] dark:hover:text-[#a37c99] hover:bg-white/50 dark:hover:bg-slate-900/50 transition-all font-manrope text-sm font-medium scale-95 active:scale-100" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 shadow-sm dark:shadow-none flex justify-between items-center w-full px-8 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-[#714B67] dark:text-[#a37c99] font-manrope antialiased">Executive Architect</span>
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-secondary/20 focus:bg-white transition-all" placeholder="Search Master Directory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ml-2 border border-slate-300">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWaIlz9IQ0x65K7pYdmwxI1NoMt6J4RTR-kEI5eScrTuEXyKqwsTEI-j4CPNj-5fwvmFMuOI8apYOGC2WPhL7PN7aYH3jRwLcFYhDhdMuNBFpUN9LWuSco_SoR53pFU5P3L7unIowBfMOAO1OrretjI5BWmYeElBUlyE63E4QT373GbDFBeeMY8nGl1uLX743_x1Bp7NG2TAg8WhV3w-FObWIYzMkJbtsITfQrSEoAKff1cA3z33sX_XzpcAjnn7lgxQy3AV2Zmus"/>
+</div>
+</div>
+</header>
+<!-- Page Content Canvas -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-10">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-[#714B67] text-sm" data-icon="settings">settings</span>
+<span class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">System Settings</span>
+</div>
+<h1 class="text-3xl font-extrabold text-[#714B67] mb-2 tracking-tight">Configuration &amp; Master Directory</h1>
+<p class="text-slate-500 font-body max-w-2xl">Global management of organization personnel, technical roles, and external points of contact. This directory serves as the source of truth for all project assignments.</p>
+</div>
+<!-- Master Directory Bento Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<!-- Developers Master List -->
+<section class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col border border-slate-200">
+<div class="px-6 py-5 flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="terminal">terminal</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-on-surface font-headline leading-none">Global Engineering</h3>
+<p class="text-[10px] text-slate-400 font-medium">Developers &amp; Architects</p>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+<span>Add Developer</span>
+</button>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Name</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Title / Grade</th>
+<th class="px-6 py-3 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-[10px]">JD</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700">Julianne Devis</span>
+<span class="text-[10px] text-slate-400">j.devis@enterprise.net</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed">Principal Engineer</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="edit_square">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-[10px]">AM</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700">Aaron Miller</span>
+<span class="text-[10px] text-slate-400">a.miller@enterprise.net</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-secondary-fixed text-on-secondary-fixed">Senior Dev</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="edit_square">edit_square</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-[10px]">SK</div>
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700">Sarah Khan</span>
+<span class="text-[10px] text-slate-400">s.khan@enterprise.net</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-surface-variant text-on-surface-variant">Junior Engineer</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="edit_square">edit_square</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Project Managers Master List -->
+<section class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col border border-slate-200">
+<div class="px-6 py-5 flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-purple-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#714B67] text-xl" data-icon="assignment_ind">assignment_ind</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-on-surface font-headline leading-none">Management Tier</h3>
+<p class="text-[10px] text-slate-400 font-medium">PMO &amp; Delivery Leads</p>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+<span>Add Manager</span>
+</button>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Personnel</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Org Affiliation</th>
+<th class="px-6 py-3 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700">Marcus Sterling</span>
+<span class="text-[10px] text-secondary font-medium">m.sterling@executive.arch</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">Executive HQ</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="mail">mail</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex flex-col">
+<span class="text-sm font-semibold text-slate-700">Elena Rodriguez</span>
+<span class="text-[10px] text-secondary font-medium">e.rodriguez@executive.arch</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">Operations</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="mail">mail</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Points of Contact (External) -->
+<section class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col border border-slate-200">
+<div class="px-6 py-5 flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600 text-xl" data-icon="hub">hub</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-on-surface font-headline leading-none">External Contacts</h3>
+<p class="text-[10px] text-slate-400 font-medium">Clients &amp; Stakeholders</p>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="add_link">add_link</span>
+<span>Add Contact</span>
+</button>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Contact</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Organization</th>
+<th class="px-6 py-3 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-700">David Goggins</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-orange-100 text-orange-800 text-[10px] font-bold rounded">Vanguard Systems</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-700">Linda Wu</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-blue-100 text-blue-800 text-[10px] font-bold rounded">Horizon Dynamics</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="share">share</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Business Analysts / Expertise List -->
+<section class="bg-white rounded-xl shadow-sm overflow-hidden flex flex-col border border-slate-200">
+<div class="px-6 py-5 flex items-center justify-between border-b border-slate-100">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-700 text-xl" data-icon="analytics">analytics</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-on-surface font-headline leading-none">Strategic Analysis</h3>
+<p class="text-[10px] text-slate-400 font-medium">BAs &amp; Domain Experts</p>
+</div>
+</div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg text-xs font-semibold hover:opacity-90 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="add_task">add_task</span>
+<span>Add Expert</span>
+</button>
+</div>
+<div class="p-0">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50/50">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Expert Name</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-wider text-slate-500">Core Expertise</th>
+<th class="px-6 py-3 text-right"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100">
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-700">Dr. Robert Chase</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-bold rounded border border-slate-200">Market Risk</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-bold rounded border border-slate-200">FinTech</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="tune">tune</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<span class="text-sm font-semibold text-slate-700">Samantha Grey</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-bold rounded border border-slate-200">Scalability</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 text-[9px] font-bold rounded border border-slate-200">UX Flow</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors rounded-md hover:bg-slate-100">
+<span class="material-symbols-outlined text-lg" data-icon="tune">tune</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Directory Stats Summary -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-lg" data-icon="groups">groups</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Global Personnel</span>
+</div>
+<p class="text-3xl font-extrabold text-[#714B67] font-manrope">42 <span class="text-sm font-medium text-slate-400">Total</span></p>
+<div class="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-secondary bg-secondary/10 p-2 rounded-lg" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Active Directory</span>
+</div>
+<p class="text-3xl font-extrabold text-secondary font-manrope">88.4% <span class="text-sm font-medium text-slate-400">Utilization</span></p>
+<div class="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 88%"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-2 rounded-lg" data-icon="pending_actions">pending_actions</span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Profile Requests</span>
+</div>
+<p class="text-3xl font-extrabold text-tertiary font-manrope">7 <span class="text-sm font-medium text-slate-400">Pending</span></p>
+<div class="mt-2 h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

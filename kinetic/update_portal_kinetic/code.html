@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>METAMORPHOSIS | Executive Portal - Update Project</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "surface-container-highest": "#d7e4ec",
+              "on-error": "#ffffff",
+              "on-tertiary-container": "#22323a",
+              "on-tertiary-fixed": "#0d1e25",
+              "primary": "#a14100",
+              "inverse-primary": "#ffb693",
+              "outline-variant": "#dfc0b3",
+              "on-primary": "#ffffff",
+              "inverse-surface": "#263238",
+              "primary-container": "#f1732d",
+              "surface-dim": "#cfdce4",
+              "on-secondary-fixed": "#2e1500",
+              "error": "#ba1a1a",
+              "surface-container-low": "#e9f6fd",
+              "secondary-fixed": "#ffdcc1",
+              "surface-bright": "#f4faff",
+              "secondary-fixed-dim": "#fab980",
+              "on-secondary-fixed-variant": "#683c0d",
+              "on-surface-variant": "#584238",
+              "surface": "#f4faff",
+              "error-container": "#ffdad6",
+              "background": "#f4faff",
+              "on-surface": "#111d23",
+              "on-tertiary": "#ffffff",
+              "on-background": "#111d23",
+              "inverse-on-surface": "#e6f3fb",
+              "tertiary-fixed-dim": "#b8c9d3",
+              "secondary": "#845323",
+              "tertiary-fixed": "#d4e5ef",
+              "surface-container-lowest": "#ffffff",
+              "on-primary-container": "#561f00",
+              "tertiary": "#506169",
+              "on-secondary-container": "#78491a",
+              "surface-container": "#e3f0f8",
+              "secondary-container": "#fdbc83",
+              "primary-fixed-dim": "#ffb693",
+              "on-tertiary-fixed-variant": "#394951",
+              "surface-container-high": "#ddeaf2",
+              "on-primary-fixed-variant": "#7a2f00",
+              "surface-variant": "#d7e4ec",
+              "outline": "#8b7266",
+              "surface-tint": "#a14100",
+              "on-error-container": "#93000a",
+              "primary-fixed": "#ffdbcc",
+              "on-primary-fixed": "#351000",
+              "tertiary-container": "#899aa3"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #a14100 0%, #f1732d 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .asymmetric-card {
+            border-radius: 1.5rem 1.5rem 1.5rem 0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #a14100;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(161, 65, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background selection:bg-primary-container/30">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-screen flex flex-col z-40 bg-slate-950 docked left-0 h-full w-64 shadow-2xl shadow-orange-900/20">
+<div class="p-8">
+<h1 class="text-xl font-black tracking-[0.3em] uppercase text-orange-500 dark:text-orange-400">METAMORPHOSIS</h1>
+<p class="font-['Manrope'] tracking-widest uppercase font-bold text-[10px] text-slate-500 mt-2">Executive Portal</p>
+</div>
+<nav class="flex-1 px-0 mt-8">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Executive Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-orange-500 bg-orange-500/10 rounded-r-full border-l-4 border-orange-500" href="#">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Project Directory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Project Milestones</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Financial Health</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="code_blocks">code_blocks</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Custom Development</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-slate-100 transition-colors hover:bg-slate-800/50" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="text-sm font-semibold tracking-wide uppercase">Admin Portal</span>
+</a>
+</nav>
+<div class="p-6 mt-auto">
+<div class="flex items-center gap-3 p-3 rounded-xl bg-slate-900">
+<img alt="Executive User Profile" class="w-10 h-10 rounded-lg object-cover" data-alt="portrait of a confident business executive in a dark tailored suit against a blurred modern office background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1QvO4pT2ULmikAhqB6wm2N2HPpjeBj8Xo85oYDmUxQEVTRJSBUUttXOIEBR6Z4YT75h6tfkJN9ssQalRIJXtbvwS7hDc2IGMkvyithI94Ea5t7El92rFMWHtAn7NyS7UWGzt5Qq0LGRhnto6KyfJCodkuMJcr_P3gTM8NLlG6nb7J5Ve6UobUevdck_vEcoN6xKT74JShIwb9evENr8UwTe8rvVD4dw-XcisiOWZH4jMMGUP2-FkAt7fuC7P8TV8uAgthj6bXTrU"/>
+<div>
+<p class="text-xs font-bold text-white uppercase tracking-wider">Alexander Thorne</p>
+<p class="text-[10px] text-slate-500 uppercase">Managing Director</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (Execution from JSON) -->
+<header class="flex justify-between items-center px-8 h-20 w-full sticky top-0 z-50 ml-64 bg-white/80 backdrop-blur-xl no-border tonal-shift shadow-sm shadow-slate-900/5">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-black tracking-tighter text-slate-950">PROJECT ENTRY</span>
+</div>
+<div class="flex items-center gap-8">
+<div class="relative">
+<input class="pl-10 pr-4 py-2 bg-surface-container-low rounded-full border-none focus:ring-2 focus:ring-orange-500/20 w-64 text-sm" placeholder="Search projects..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-slate-400 text-sm" data-icon="search">search</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-orange-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-orange-500 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="ml-64 p-12 min-h-screen bg-surface">
+<div class="max-w-5xl mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<span class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-2 block">System Configuration</span>
+<h2 class="text-5xl font-black text-on-surface tracking-tighter leading-none">PROJECT <br/><span class="text-primary-container">METAMORPHOSIS</span></h2>
+</div>
+<div class="text-right">
+<p class="text-sm text-tertiary mb-1">ENTRY ID: #MP-9021</p>
+<p class="text-xs font-bold text-primary uppercase tracking-widest">Active Draft Session</p>
+</div>
+</div>
+<!-- Form Container -->
+<form class="space-y-12 pb-24">
+<!-- Core Identity Section: Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Project Name -->
+<div class="col-span-8 bg-surface-container-lowest p-8 asymmetric-card shadow-sm">
+<label class="block text-[10px] font-black uppercase tracking-[0.2em] text-tertiary mb-4">Project Name (Client)</label>
+<input class="w-full text-3xl font-bold bg-transparent border-none p-0 focus:ring-0 placeholder:text-surface-container-highest text-on-surface" placeholder="e.g. Neo-Genesis Infrastructure" type="text"/>
+<div class="h-px w-full bg-surface-container mt-4"></div>
+<p class="mt-4 text-xs text-tertiary/60 italic">Define the primary entity and operational scope for this metamorphosis lifecycle.</p>
+</div>
+<!-- Status Dropdown -->
+<div class="col-span-4 bg-surface-container-high p-8 rounded-xl flex flex-col justify-between">
+<div>
+<label class="block text-[10px] font-black uppercase tracking-[0.2em] text-tertiary mb-4">Deployment Status</label>
+<select class="w-full bg-transparent border-none p-0 text-xl font-bold text-primary focus:ring-0 appearance-none cursor-pointer">
+<option>In Development</option>
+<option>Live &amp; Stable</option>
+<option>Legacy Maintenance</option>
+<option>Architectural Review</option>
+</select>
+</div>
+<div class="flex items-center gap-2 mt-4">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary">System Online</span>
+</div>
+</div>
+<!-- Progress Slider -->
+<div class="col-span-12 bg-surface-container-low p-8 rounded-xl">
+<div class="flex justify-between items-center mb-8">
+<label class="text-[10px] font-black uppercase tracking-[0.2em] text-tertiary">Development Momentum</label>
+<span class="text-2xl font-black text-primary">74%</span>
+</div>
+<input class="w-full h-2 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" value="74"/>
+<div class="flex justify-between mt-4">
+<span class="text-[10px] text-tertiary uppercase font-bold">Ideation</span>
+<span class="text-[10px] text-tertiary uppercase font-bold">Alpha</span>
+<span class="text-[10px] text-tertiary uppercase font-bold">Beta</span>
+<span class="text-[10px] text-tertiary uppercase font-bold">V1.0 Release</span>
+</div>
+</div>
+</div>
+<!-- Team & Leadership Section -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Project Manager -->
+<div class="col-span-4 bg-white p-8 rounded-xl shadow-sm">
+<label class="block text-[10px] font-black uppercase tracking-[0.2em] text-tertiary mb-6">Principal POC</label>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-lg border-2 border-primary/20">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="professional portrait of a middle-aged woman with glasses and a friendly expression in a bright studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnr3bXs2lERvs6qxaacB8tfbKQJYEdg1f_6emmIsUKToAvK-S0svjprc7uwRXlZX-Cg2C3tnu0Jg7LcqGLue6GOCyejaobExgMI9ZoaMCsOkOJ8b2qPPoTXN4UCniCj_4NsPansLwCtvLs1lrBRXwOprDmSXsX0XJgxVvizCwADVqw4ygV0ZXwp_1TmD4xOop4JAtkMnKpuqdEWCbjLRtwPau8M63P091AD-itPl0ZZfGRlog8a7y4Y8eiD8hM6BsknkN8h058ndE"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Sarah Jenkins</p>
+<p class="text-[10px] text-tertiary uppercase font-bold">Lead Project Manager</p>
+</div>
+</div>
+<button class="w-full py-3 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-lg transition-colors" type="button">
+                                Change Lead
+                            </button>
+</div>
+</div>
+<!-- Dynamic Team Allocation -->
+<div class="col-span-8 bg-white p-8 rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<label class="text-[10px] font-black uppercase tracking-[0.2em] text-tertiary">Team Allocation</label>
+<button class="w-8 h-8 rounded-full kinetic-gradient text-white flex items-center justify-center hover:scale-110 transition-transform" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+<div class="space-y-4">
+<!-- Team Member Row -->
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl group transition-all hover:shadow-md">
+<div class="flex-1">
+<input class="bg-transparent border-none p-0 font-bold text-on-surface focus:ring-0 w-full" type="text" value="Marcus Vane"/>
+</div>
+<div class="w-40">
+<select class="bg-transparent border-none p-0 text-xs font-bold text-tertiary uppercase tracking-widest focus:ring-0 w-full cursor-pointer">
+<option selected="">Lead Developer</option>
+<option>Supporting Dev</option>
+<option>Junior Dev</option>
+</select>
+</div>
+<button class="text-error/40 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+<!-- Team Member Row -->
+<div class="flex items-center gap-4 p-4 bg-surface-container-low rounded-xl group transition-all hover:shadow-md">
+<div class="flex-1">
+<input class="bg-transparent border-none p-0 font-medium text-tertiary/50 focus:ring-0 w-full" placeholder="Assign developer..." type="text"/>
+</div>
+<div class="w-40">
+<select class="bg-transparent border-none p-0 text-xs font-bold text-tertiary uppercase tracking-widest focus:ring-0 w-full cursor-pointer">
+<option>Lead Developer</option>
+<option selected="">Supporting Dev</option>
+<option>Junior Dev</option>
+</select>
+</div>
+<button class="text-error/40 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestones Section -->
+<div class="bg-slate-900 p-10 rounded-3xl text-white">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h3 class="text-2xl font-black tracking-tight mb-2">PROJECT MILESTONES</h3>
+<p class="text-slate-500 text-xs font-medium uppercase tracking-widest">Chronological roadmap &amp; delivery anchors</p>
+</div>
+<button class="px-6 py-3 rounded-full border border-slate-700 hover:bg-slate-800 transition-colors text-[10px] font-black uppercase tracking-widest" type="button">
+                            Add Phase
+                        </button>
+</div>
+<div class="grid grid-cols-3 gap-6">
+<!-- Milestone Card -->
+<div class="p-6 bg-slate-800/50 rounded-2xl border-l-4 border-orange-500">
+<input class="bg-transparent border-none p-0 text-orange-500 font-bold text-xs uppercase mb-4 focus:ring-0" type="date" value="2023-11-15"/>
+<textarea class="bg-transparent border-none p-0 w-full text-lg font-bold text-white focus:ring-0 resize-none h-12 leading-tight" placeholder="Milestone description...">Initial Architecture Approval</textarea>
+<div class="flex items-center gap-2 mt-4">
+<span class="material-symbols-outlined text-orange-500 text-sm" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Completed</span>
+</div>
+</div>
+<!-- Milestone Card -->
+<div class="p-6 bg-slate-800/50 rounded-2xl border-l-4 border-slate-600">
+<input class="bg-transparent border-none p-0 text-slate-400 font-bold text-xs uppercase mb-4 focus:ring-0" type="date" value="2024-02-20"/>
+<textarea class="bg-transparent border-none p-0 w-full text-lg font-bold text-white focus:ring-0 resize-none h-12 leading-tight" placeholder="Milestone description...">Beta Stress Testing Stage</textarea>
+<div class="flex items-center gap-2 mt-4">
+<span class="material-symbols-outlined text-slate-500 text-sm" data-icon="pending">pending</span>
+<span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">In Progress</span>
+</div>
+</div>
+<!-- Milestone Card (Empty State) -->
+<div class="p-6 border-2 border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center text-center group hover:border-orange-500 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-600 mb-2 group-hover:text-orange-500" data-icon="calendar_add_on">calendar_add_on</span>
+<span class="text-[10px] font-black text-slate-600 uppercase tracking-widest group-hover:text-orange-500">Define New Target</span>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-between pt-8 border-t border-surface-container">
+<button class="text-tertiary font-bold uppercase tracking-widest text-xs hover:text-on-surface transition-colors flex items-center gap-2" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="close">close</span>
+                        Discard Changes
+                    </button>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-surface-container-highest text-on-surface font-black uppercase tracking-widest text-xs rounded-xl hover:bg-surface-container-high transition-all" type="button">
+                            Save as Draft
+                        </button>
+<button class="px-12 py-4 kinetic-gradient text-white font-black uppercase tracking-widest text-xs rounded-xl shadow-xl shadow-orange-900/20 hover:scale-105 active:scale-95 transition-all" type="submit">
+                            Publish Transformation
+                        </button>
+</div>
+</div>
+</form>
+</div>
+</main>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 w-1/3 h-screen pointer-events-none -z-10 opacity-20">
+<div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-primary-container/20 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[-5%] right-[5%] w-[400px] h-[400px] bg-secondary-container/30 rounded-full blur-[100px]"></div>
+</div>
+</body></html>
