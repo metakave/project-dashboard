@@ -4,7 +4,7 @@ import { useTransition, useState } from "react";
 import { createProject } from "@/actions/projects";
 import { useRouter } from "next/navigation";
 
-export function ProjectForm() {
+export function ProjectForm({ clients = [] }: { clients?: any[] }) {
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState("In Development");
   const [progress, setProgress] = useState(0);
@@ -44,7 +44,19 @@ export function ProjectForm() {
               </div>
               <div className="space-y-2">
                 <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant px-1">Client</label>
-                <input name="client" required className="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Select or type client..." type="text" />
+                <select 
+                  name="client" 
+                  required 
+                  className="w-full bg-surface-container-low border-none rounded-xl p-4 focus:ring-2 focus:ring-primary/20 transition-all outline-none appearance-none font-bold text-on-surface"
+                >
+                  <option value="" disabled selected>Select participating client...</option>
+                  {clients.map((c) => (
+                    <option key={c.id} value={c.name} className="bg-surface-container-lowest p-2">
+                      {c.name}
+                    </option>
+                  ))}
+                  {clients.length === 0 && <option disabled>No clients registered. Go to Master Data first.</option>}
+                </select>
               </div>
             </div>
             

@@ -1,7 +1,14 @@
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProjectForm } from "@/components/ProjectForm";
+import { PrismaClient } from "@prisma/client";
 
-export default function NewProject() {
+const prisma = new PrismaClient();
+
+export default async function NewProject() {
+  const clients = await prisma.client.findMany({
+    orderBy: { name: 'asc' }
+  });
+
   return (
     <DashboardLayout>
       <div className="pt-24 pb-32 px-12 max-w-7xl mx-auto">
@@ -10,7 +17,7 @@ export default function NewProject() {
           <p className="text-tertiary font-medium">Define core parameters for the next organizational metamorphosis.</p>
         </div>
         
-        <ProjectForm />
+        <ProjectForm clients={clients} />
       </div>
     </DashboardLayout>
   );
